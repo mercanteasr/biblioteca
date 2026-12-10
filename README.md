@@ -37,6 +37,42 @@ Exemplo de livro:
 - Buscar, atualizar ou apagar um id que não existe devolve **404**.
 - A busca por autor não diferencia maiúscula de minúscula.
 
+## Demonstração
+
+Testes feitos no Postman com a API rodando.
+
+**Cadastrar um livro** (201 Created)
+
+![Cadastrar livro](docs/01-criar-livro.png)
+
+**Listar todos os livros** (200 OK)
+
+![Listar livros](docs/03-listar-livros.png)
+
+**Buscar um livro pelo id** (200 OK)
+
+![Buscar por id](docs/04-buscar-por-id.png)
+
+**Buscar por autor, sem diferenciar maiúscula de minúscula** (200 OK)
+
+![Buscar por autor](docs/05-buscar-por-autor.png)
+
+**Atualizar um livro** (200 OK)
+
+![Atualizar livro](docs/07-atualizar-livro.png)
+
+**Apagar um livro** (204 No Content)
+
+![Apagar livro](docs/08-deletar-livro.png)
+
+**Livro com 0 páginas** (400 Bad Request)
+
+![Erro 400](docs/02-erro-400.png)
+
+**Id que não existe** (404 Not Found)
+
+![Erro 404](docs/06-erro-404.png)
+
 ## Como rodar
 
 1. Crie um banco no PostgreSQL chamado `biblioteca`.
