@@ -1,8 +1,12 @@
 package com.ricardo.biblioteca.controller;
 
 
+import com.ricardo.biblioteca.dto.LivroRequestDTO;
+import com.ricardo.biblioteca.dto.LivroResponseDTO;
+import com.ricardo.biblioteca.model.Genero;
 import com.ricardo.biblioteca.model.Livro;
 import com.ricardo.biblioteca.service.LivroService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,18 +23,18 @@ public class LivroController {
     }
 
     @PostMapping
-    public ResponseEntity<Livro> criarLivro(@RequestBody Livro livro){
-        return ResponseEntity.status(201).body(livroService.criar(livro));
+    public ResponseEntity<LivroResponseDTO> criarLivro(@Valid @RequestBody LivroRequestDTO dto){
+        return ResponseEntity.status(201).body(livroService.criar(dto));
     }
 
     @GetMapping
-    public List<Livro> listarLivros(){
+    public List<LivroResponseDTO> listarLivros(){
         return livroService.listar();
     }
 
     @PutMapping("/{id}")
-    public Livro atualizar(@RequestBody Livro livro, @PathVariable Long id){
-        return livroService.atualizar(livro, id);
+    public LivroResponseDTO atualizar(@Valid @RequestBody LivroRequestDTO dto, @PathVariable Long id){
+        return livroService.atualizar(dto, id);
     }
 
     @DeleteMapping("/{id}")
@@ -40,13 +44,18 @@ public class LivroController {
     }
 
     @GetMapping("/{id}")
-    public Livro buscarIdLivro(@PathVariable Long id){
+    public LivroResponseDTO buscarIdLivro(@PathVariable Long id){
         return livroService.buscarId(id);
     }
 
     @GetMapping("/buscar")
-    public List<Livro> buscarLivroAutor(@RequestParam String autor){
+    public List<LivroResponseDTO> buscarLivroAutor(@RequestParam String autor){
         return livroService.buscarLivroAutor(autor);
+    }
+
+    @GetMapping("/genero")
+    public List<LivroResponseDTO> buscarLivroGenero(@RequestParam Genero genero){
+        return livroService.buscarLivroGenero(genero);
     }
 
 }
